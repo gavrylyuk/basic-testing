@@ -26,9 +26,9 @@ describe('throttledGetDataFromApi', () => {
   test('should create instance with provided base url', async () => {
     const mockAxiosInstance = {
       get: jest.fn().mockResolvedValue({ data: {} }),
-    };
+    } as unknown as ReturnType<typeof axios.create>;
 
-    mockedAxios.create.mockReturnValue(mockAxiosInstance as any);
+    mockedAxios.create.mockReturnValue(mockAxiosInstance);
 
     await throttledGetDataFromApi('/posts');
 
@@ -42,9 +42,9 @@ describe('throttledGetDataFromApi', () => {
     const relativePath = '/posts/1';
     const mockAxiosInstance = {
       get: jest.fn().mockResolvedValue({ data: {} }),
-    };
+    } as unknown as ReturnType<typeof axios.create>;
 
-    mockedAxios.create.mockReturnValue(mockAxiosInstance as any);
+    mockedAxios.create.mockReturnValue(mockAxiosInstance);
 
     await throttledGetDataFromApi(relativePath);
 
@@ -63,9 +63,9 @@ describe('throttledGetDataFromApi', () => {
 
     const mockAxiosInstance = {
       get: jest.fn().mockResolvedValue({ data: mockData }),
-    };
+    } as unknown as ReturnType<typeof axios.create>;
 
-    mockedAxios.create.mockReturnValue(mockAxiosInstance as any);
+    mockedAxios.create.mockReturnValue(mockAxiosInstance);
 
     const result = await throttledGetDataFromApi(relativePath);
 
